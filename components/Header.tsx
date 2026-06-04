@@ -110,7 +110,9 @@ export default function Header({ onAddressChange }: Props) {
       {balance !== null && (
         <>
           <span className="text-purple-500/30 text-xs">|</span>
-          <span className="text-purple-300 font-medium font-mono text-xs">{balance} ETH</span>
+          <span className="text-purple-300 font-medium font-mono text-xs">
+            {balance} ETH
+          </span>
         </>
       )}
     </div>
@@ -119,8 +121,7 @@ export default function Header({ onAddressChange }: Props) {
   const DisconnectBtn = ({ full = false }: { full?: boolean }) => (
     <button
       onClick={disconnect}
-      className={`flex items-center justify-center gap-1.5 text-xs px-3.5 py-1.5 rounded-full border border-purple-900/40 text-purple-400 hover:border-red-500/50 hover:text-red-400 hover:bg-red-950/20 active:scale-95 transition-all cursor-pointer ${full ? "w-full py-2.5 rounded-xl" : ""}`}
-    >
+      className={`flex items-center justify-center gap-1.5 text-xs px-3.5 py-1.5 rounded-full border border-purple-900/40 text-purple-400 hover:border-red-500/50 hover:text-red-400 hover:bg-red-950/20 active:scale-95 transition-all cursor-pointer ${full ? "w-full py-2.5 rounded-xl" : ""}`}>
       <SignOut className="w-3.5 h-3.5" />
       <span>Disconnect</span>
     </button>
@@ -131,11 +132,8 @@ export default function Header({ onAddressChange }: Props) {
       onClick={connect}
       disabled={connecting}
       className={`relative group overflow-hidden bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white text-sm font-semibold shadow-lg shadow-purple-900/20 hover:shadow-purple-500/30 active:scale-98 transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 disabled:pointer-events-none ${
-        full
-          ? "w-full py-3 rounded-xl"
-          : "px-5 py-2.5 rounded-xl"
-      }`}
-    >
+        full ? "w-full py-3 rounded-xl" : "px-5 py-2.5 rounded-xl"
+      }`}>
       {connecting ? (
         <CircleNotch className="w-4 h-4 animate-spin" />
       ) : (
@@ -150,8 +148,7 @@ export default function Header({ onAddressChange }: Props) {
   return (
     <header
       ref={menuRef}
-      className="relative bg-[#0b0b0f]/60 backdrop-blur-md border-b border-purple-950/20 z-40"
-    >
+      className="relative bg-[#0b0b0f]/60 backdrop-blur-md border-b border-purple-950/20 z-40">
       {/* Main bar */}
       <div className="px-5 py-4 flex items-center justify-between">
         {/* Logo */}
@@ -190,9 +187,12 @@ export default function Header({ onAddressChange }: Props) {
           <button
             onClick={() => setMenuOpen((o) => !o)}
             aria-label="Toggle menu"
-            className="w-9 h-9 flex items-center justify-center rounded-xl border border-purple-900/30 bg-purple-950/10 text-purple-300 hover:text-white hover:bg-purple-900/20 transition-all cursor-pointer"
-          >
-            {menuOpen ? <X className="w-4 h-4" /> : <List className="w-4 h-4" />}
+            className="w-9 h-9 flex items-center justify-center rounded-xl border border-purple-900/30 bg-purple-950/10 text-purple-300 hover:text-white hover:bg-purple-900/20 transition-all cursor-pointer">
+            {menuOpen ? (
+              <X className="w-4 h-4" />
+            ) : (
+              <List className="w-4 h-4" />
+            )}
           </button>
         </div>
       </div>
@@ -206,8 +206,7 @@ export default function Header({ onAddressChange }: Props) {
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.22, ease: "easeInOut" }}
-            className="md:hidden overflow-hidden border-t border-purple-950/20"
-          >
+            className="md:hidden overflow-hidden border-t border-purple-950/20">
             <div className="px-5 py-5 space-y-3 bg-[#0d0d12]/80 backdrop-blur-xl">
               {address ? (
                 <>
@@ -224,7 +223,10 @@ export default function Header({ onAddressChange }: Props) {
                     </p>
                     {balance !== null && (
                       <p className="font-mono text-purple-300/70 text-xs">
-                        Balance: <span className="text-purple-200 font-semibold">{balance} ETH</span>
+                        Balance:{" "}
+                        <span className="text-purple-200 font-semibold">
+                          {balance} ETH
+                        </span>
                       </p>
                     )}
                   </div>
